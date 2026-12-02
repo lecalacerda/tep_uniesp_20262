@@ -8,8 +8,8 @@ INSTRUÇÕES
 - Ao terminar, salve como  prova_p1_SEUNOME.py  e envie o arquivo.
 """
 
-NOME = "__________________________"       # preencha com seu nome completo
-MATRICULA = "__________________________"  # preencha com sua matrícula
+NOME = "Letícia Gomes de Lacerda Quintans."       # preencha com seu nome completo
+MATRICULA = "20172069029"  # preencha com sua matrícula
 
 
 # ---------------------------------------------------------------------------
@@ -20,9 +20,15 @@ MATRICULA = "__________________________"  # preencha com sua matrícula
 # pequeno trecho de código criando e acessando um elemento de cada estrutura.
 # ---------------------------------------------------------------------------
 
-resposta_1 = """
-Escreva sua resposta aqui, substituindo este texto.
-"""
+#resposta_1 =  A lista é uma coleção ordenada de itens, cada item tem uma posição (inicial 0), e é por essa posição que eu tenho acesso ao elemento. 
+#Esses itens podem se repetir e eu posso alterar depois de criada. Geralmente deve ser usada quando se tem vários valores em que a ordem importa.
+notas = [8.0, 7.0, 9.0]
+print(notas[1]) #(o print mostaria a nota 7.0)  
+
+#O dicionário guarda pares de chaves e valores, e é acessado pela chave, não pela posição, onde as chaves não se repetem.
+#É utilizado quando quero desccrever algo com dados nomeados, como nome, idade, curso, etc.
+aluno = {"nome": "Letícia", "idade": 29, "curso": "SPI"}
+print(aluno["nome"]) #(joga na tela o nome Letícia)
 
 
 # ---------------------------------------------------------------------------
@@ -53,9 +59,18 @@ Escreva sua resposta aqui, substituindo este texto.
 # ---------------------------------------------------------------------------
 
 def alunos_aprovados(alunos, media_minima=6.0):
-    # Escreva sua solução aqui, substituindo a linha abaixo.
-    pass
+    aprovados = []
+    for aluno in alunos:
+        notas = aluno["notas"]
+        if len(notas) > 0:
+            media = sum(notas) / len(notas)
+            if media >= media_minima:
+                aprovados.append(aluno["nome"])
+        else:
+            "Aluno sem notas é reprovado: não entra em aprovados"
+           
 
+    return sorted(aprovados)
 
 # ---------------------------------------------------------------------------
 # TESTES (não altere esta parte)
